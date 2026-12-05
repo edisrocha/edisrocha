@@ -1,232 +1,223 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Minha Homepage</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edi Rocha — Backend, Frontend e DevOps</title>
+  <meta name="description" content="Portfólio de Edi Rocha: sistemas de ponta a ponta em Go, Java, TypeScript, React e PostgreSQL." />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-2: #3fb950;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-        body {
-            font-family: 'Arial', sans-serif;
-            line-height: 1.6;
-            background-color: #f4f4f4;
-            color: #333;
-        }
+    header { padding: 96px 0 64px; text-align: center; }
+    header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
+    header .tagline { color: var(--muted); font-size: 1.15rem; margin-bottom: 28px; }
+    header .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    header .links a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      transition: border-color .2s, background .2s;
+    }
+    header .links a:hover { border-color: var(--accent); background: rgba(88,166,255,.08); }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(13,17,23,.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav ul { list-style: none; display: flex; gap: 28px; justify-content: center; padding: 14px 0; }
+    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    nav a:hover, nav a.active { color: var(--text); }
 
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-        }
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 1.6rem; margin-bottom: 28px; }
 
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
+    .about p { color: var(--muted); max-width: 760px; }
+    .about p + p { margin-top: 12px; }
 
-        header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: border-color .2s, transform .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .card h3 { font-size: 1.15rem; }
+    .card h3 a { color: var(--text); text-decoration: none; }
+    .card h3 a:hover { color: var(--accent); }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .badge.pub { background: rgba(63,185,80,.15); color: var(--accent-2); border: 1px solid rgba(63,185,80,.4); }
+    .badge.priv { background: rgba(139,148,158,.12); color: var(--muted); border: 1px solid var(--border); }
+    .stack-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .stack-list span {
+      font-size: 0.8rem; color: var(--muted);
+      border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+    }
 
-        nav {
-            background-color: #333;
-            padding: 1rem 0;
-        }
+    .stack-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stack-cloud span {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 14px; font-size: 0.9rem; color: var(--text);
+    }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: bold;
-            transition: color 0.3s;
-        }
-
-        nav a:hover {
-            color: #667eea;
-        }
-
-        main {
-            padding: 2rem 0;
-        }
-
-        .section {
-            background: white;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .section h2 {
-            color: #667eea;
-            margin-bottom: 1rem;
-        }
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .project-card {
-            background: #f8f9fa;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border-left: 4px solid #667eea;
-        }
-
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: 2rem;
-        }
-
-        .social-links {
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            color: white;
-            margin: 0 10px;
-            text-decoration: none;
-        }
-
-        @media (max-width: 768px) {
-            nav ul {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-            
-            header h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+    footer { padding: 48px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Bem-vindo à Minha Homepage</h1>
-            <p>Desenvolvedor Web & Entusiasta de Tecnologia</p>
-        </div>
-    </header>
+  <header>
+    <div class="container">
+      <h1>Edi Rocha</h1>
+      <p class="tagline">Backend · Frontend · DevOps · Automação</p>
+      <div class="links">
+        <a href="mailto:esrocha85@gmail.com">✉️ esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/edisrocha" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
 
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#sobre">Sobre</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#contato">Contato</a></li>
-            </ul>
-        </div>
-    </nav>
+  <nav>
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
 
-    <main class="container">
-        <section id="sobre" class="section">
-            <h2>Sobre Mim</h2>
-            <p>Olá! Eu sou um desenvolvedor web apaixonado por criar soluções inovadoras e funcionais. 
-               Estou constantemente aprendendo novas tecnologias e melhorando minhas habilidades.</p>
-            <p>Tenho experiência com HTML, CSS, JavaScript e estou explorando o mundo do desenvolvimento front-end.</p>
-        </section>
+  <section id="sobre" class="about">
+    <div class="container">
+      <h2>Sobre</h2>
+      <p>Construo sistemas de ponta a ponta — do banco ao deploy. Gosto de automação que remove trabalho manual, de simulação determinística e de software que aguenta o turno sem quebrar.</p>
+      <p>Trabalho com backend em Go e Java, frontend em React/TypeScript e infraestrutura com Docker, Linux e GitHub Actions.</p>
+    </div>
+  </section>
 
-        <section id="projetos" class="section">
-            <h2>Meus Projetos</h2>
-            <div class="projects">
-                <div class="project-card">
-                    <h3>Projeto 1</h3>
-                    <p>Uma landing page responsiva para um produto inovador.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Projeto 2</h3>
-                    <p>Aplicação web para organização de tarefas diárias.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Projeto 3</h3>
-                    <p>Portfólio digital para fotógrafo profissional.</p>
-                </div>
-            </div>
-        </section>
+  <section id="projetos">
+    <div class="container">
+      <h2>Projetos</h2>
+      <div class="grid">
 
-        <section id="contato" class="section">
-            <h2>Contato</h2>
-            <p>Entre em contato comigo através dos canais abaixo:</p>
-            <p>Email: seu.email@exemplo.com</p>
-            
-            <div class="social-links">
-                <a href="#">LinkedIn</a>
-                <a href="#">GitHub</a>
-                <a href="#">Instagram</a>
-            </div>
-        </section>
-    </main>
+        <article class="card">
+          <div class="card-head">
+            <h3>NexMatch</h3>
+            <span class="badge priv">privado</span>
+          </div>
+          <p>Plataforma de recrutamento com motor de match entre candidato e vaga, deploy no Render.</p>
+          <div class="stack-list">
+            <span>Go</span><span>Chi</span><span>pgx</span><span>React</span><span>PostgreSQL 16</span><span>Docker</span>
+          </div>
+        </article>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Minha Homepage. Todos os direitos reservados.</p>
-        </div>
-    </footer>
+        <article class="card">
+          <div class="card-head">
+            <h3>NexStock</h3>
+            <span class="badge priv">privado</span>
+          </div>
+          <p>Conciliação automatizada de estoque: upload de CSV/Excel, relatórios de discrepância e contagem offline.</p>
+          <div class="stack-list">
+            <span>Java 21</span><span>Spring Boot 3</span><span>Flyway</span><span>React PWA</span><span>Testcontainers</span>
+          </div>
+        </article>
 
-    <script>
-        // Smooth scroll para os links de navegação
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                targetElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            });
-        });
+        <article class="card">
+          <div class="card-head">
+            <h3>Vizins</h3>
+            <span class="badge priv">privado</span>
+          </div>
+          <p>Crachá verificável para MEI — um CNPJ, um crachá, verificação por link/QR.</p>
+          <div class="stack-list">
+            <span>Hono</span><span>TypeScript</span><span>PostgreSQL</span><span>React</span>
+          </div>
+        </article>
 
-        // Efeito de destaque na navegação quando scrollar
-        window.addEventListener('scroll', function() {
-            const sections = document.querySelectorAll('.section');
-            const navLinks = document.querySelectorAll('nav a');
-            
-            let current = '';
-            
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
-                if (scrollY >= (sectionTop - 100)) {
-                    current = section.getAttribute('id');
-                }
-            });
+        <article class="card">
+          <div class="card-head">
+            <h3><a href="https://github.com/edisrocha/dev-simulator" target="_blank" rel="noopener">SEL-1 / dev-simulator</a></h3>
+            <span class="badge pub">público</span>
+          </div>
+          <p>Jogo de depuração: você conserta o controlador de uma seladora industrial antes que o turno acabe.</p>
+          <div class="stack-list">
+            <span>React 18</span><span>TypeScript</span><span>Vite</span><span>Simulação 50 Hz</span>
+          </div>
+        </article>
 
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
-                }
-            });
-        });
-    </script>
+        <article class="card">
+          <div class="card-head">
+            <h3><a href="https://github.com/edisrocha/arch-netinstall" target="_blank" rel="noopener">arch-netinstall</a></h3>
+            <span class="badge pub">público</span>
+          </div>
+          <p>Instalação one-shot e reprodutível do Arch Linux a partir do ISO oficial: XFCE + i3, dotfiles e timers.</p>
+          <div class="stack-list">
+            <span>Bash</span><span>archiso</span><span>systemd</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="container">
+      <h2>Stack</h2>
+      <div class="stack-cloud">
+        <span>Go</span><span>Java</span><span>Spring Boot</span><span>TypeScript</span>
+        <span>React</span><span>Vite</span><span>Tailwind</span><span>PostgreSQL</span>
+        <span>Docker</span><span>Linux</span><span>Bash</span><span>GitHub Actions</span>
+        <span>Render</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contato">
+    <div class="container">
+      <p><a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a></p>
+      <p>© 2026 Edi Rocha</p>
+    </div>
+  </footer>
+
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('section');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 120) current = section.id;
+      });
+      links.forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+  </script>
 </body>
 </html>
