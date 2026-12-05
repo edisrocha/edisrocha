@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edi Rocha — Backend, Frontend e DevOps</title>
+  <title>Edi Rocha — Engenheiro de Software</title>
   <meta name="description" content="Portfólio de Edi Rocha: produtos SaaS, ferramentas de automação e experimentos de engenharia em Go, Java, TypeScript, React e PostgreSQL." />
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #58a6ff;
-      --accent-2: #3fb950;
+      --bg: #0b0f14;
+      --surface: #121820;
+      --surface-2: #18212c;
+      --border: #2a3542;
+      --text: #eef3f8;
+      --muted: #a3b1c2;
+      --accent: #6cb6ff;
+      --accent-soft: rgba(108,182,255,.12);
+      --green: #4cc38a;
+      --green-soft: rgba(76,195,138,.14);
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -21,95 +24,188 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 
-    header { padding: 96px 0 56px; text-align: center; }
-    header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
-    header .tagline { color: var(--muted); font-size: 1.15rem; margin-bottom: 28px; }
-    header .links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-    header .links a {
-      color: var(--accent);
-      text-decoration: none;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.95rem;
-      transition: border-color .2s, background .2s;
-    }
-    header .links a:hover { border-color: var(--accent); background: rgba(88,166,255,.08); }
-
-    nav {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(13,17,23,.85);
-      backdrop-filter: blur(8px);
+    /* Hero */
+    header {
+      padding: 112px 0 72px;
+      text-align: center;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(108,182,255,.14), transparent 70%);
       border-bottom: 1px solid var(--border);
     }
-    nav ul { list-style: none; display: flex; gap: 28px; justify-content: center; padding: 14px 0; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    header .eyebrow {
+      display: inline-block;
+      font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 18px;
+    }
+    header h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.4rem);
+      letter-spacing: -.02em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    header .lead {
+      color: var(--muted);
+      font-size: 1.16rem;
+      max-width: 62ch;
+      margin: 0 auto 32px;
+    }
+    header .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      transition: border-color .2s, background .2s, transform .2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #06121f; }
+    .btn.primary:hover { background: #8cc8ff; }
+    .btn.ghost:hover { background: var(--accent-soft); }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11,15,20,.82);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav ul {
+      list-style: none; display: flex; gap: 30px;
+      justify-content: center; padding: 15px 0; flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted); text-decoration: none;
+      font-weight: 600; font-size: .92rem;
+      transition: color .2s;
+    }
     nav a:hover, nav a.active { color: var(--text); }
 
-    section { padding: 64px 0; border-top: 1px solid var(--border); }
-    section h2 { font-size: 1.6rem; margin-bottom: 8px; }
-    section .section-note { color: var(--muted); font-size: 0.95rem; margin-bottom: 28px; }
-
-    .about p { color: var(--muted); max-width: 760px; }
-    .about p + p { margin-top: 12px; }
-
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-    .card {
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      padding: 40px 0;
+    }
+    .stat {
+      text-align: center;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 22px;
-      display: flex; flex-direction: column; gap: 10px;
-      transition: border-color .2s, transform .2s;
+      padding: 20px 12px;
     }
-    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .card h3 { font-size: 1.12rem; line-height: 1.3; }
+    .stat strong { display: block; font-size: 1.9rem; line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: .88rem; }
+
+    /* Sections */
+    section { padding: 72px 0; border-top: 1px solid var(--border); }
+    .section-head { margin-bottom: 34px; }
+    .section-head .label {
+      display: block;
+      font-size: .76rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-head h2 { font-size: 1.75rem; letter-spacing: -.01em; margin-bottom: 6px; }
+    .section-head p { color: var(--muted); max-width: 68ch; }
+
+    .about-text p { color: var(--muted); max-width: 70ch; font-size: 1.04rem; }
+    .about-text p + p { margin-top: 14px; }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color .2s, transform .2s, background .2s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-3px); background: var(--surface-2); }
+    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+    .card h3 { font-size: 1.14rem; line-height: 1.35; letter-spacing: -.01em; }
     .card h3 a { color: var(--text); text-decoration: none; }
     .card h3 a:hover { color: var(--accent); }
-    .card p { color: var(--muted); font-size: 0.94rem; }
+    .card p { color: var(--muted); font-size: .96rem; flex-grow: 1; }
+
     .badge {
-      font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      font-size: .68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .05em; padding: 4px 10px; border-radius: 999px;
+      white-space: nowrap; flex-shrink: 0;
     }
-    .badge.pub { background: rgba(63,185,80,.15); color: var(--accent-2); border: 1px solid rgba(63,185,80,.4); }
-    .badge.priv { background: rgba(139,148,158,.12); color: var(--muted); border: 1px solid var(--border); }
-    .stack-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    .stack-list span {
-      font-size: 0.78rem; color: var(--muted);
-      border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px;
+    .badge.pub { background: var(--green-soft); color: var(--green); border: 1px solid rgba(76,195,138,.4); }
+    .badge.priv { background: rgba(163,177,194,.1); color: var(--muted); border: 1px solid var(--border); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tags span {
+      font-size: .78rem; color: var(--muted);
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 9px;
     }
 
     .stack-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
     .stack-cloud span {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 14px; font-size: 0.9rem; color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: .92rem;
     }
 
-    .mini-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .mini-grid a {
-      color: var(--accent); text-decoration: none; font-size: 0.9rem;
-      border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px;
+    .mini-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mini-links a {
+      color: var(--accent); text-decoration: none; font-size: .86rem; font-weight: 600;
+      border: 1px solid var(--border); border-radius: 8px; padding: 5px 13px;
+      transition: border-color .2s, background .2s;
     }
-    .mini-grid a:hover { border-color: var(--accent); }
+    .mini-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-    footer { padding: 48px 0; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer {
+      padding: 56px 0;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    footer .foot-links { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
     footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    footer small { font-size: .85rem; }
+
+    @media (max-width: 640px) {
+      header { padding: 80px 0 56px; }
+      section { padding: 56px 0; }
+      .container { padding: 0 20px; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container">
+      <span class="eyebrow">Portfólio</span>
       <h1>Edi Rocha</h1>
-      <p class="tagline">Backend · Frontend · DevOps · Automação</p>
-      <div class="links">
-        <a href="mailto:esrocha85@gmail.com">✉️ esrocha85@gmail.com</a>
-        <a href="https://www.linkedin.com/in/edi-rocha/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/edisrocha" target="_blank" rel="noopener">GitHub</a>
+      <p class="lead">Engenheiro de software. Construo produtos de ponta a ponta — backend, frontend, banco e deploy.</p>
+      <div class="actions">
+        <a class="btn primary" href="#produtos">Ver projetos</a>
+        <a class="btn ghost" href="https://github.com/edisrocha" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/edi-rocha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="mailto:esrocha85@gmail.com">E-mail</a>
       </div>
     </div>
   </header>
@@ -125,54 +221,69 @@
     </ul>
   </nav>
 
-  <section id="sobre" class="about">
+  <div class="container">
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span>produtos SaaS</span></div>
+      <div class="stat"><strong>4</strong><span>ferramentas abertas</span></div>
+      <div class="stat"><strong>4</strong><span>estudos e experimentos</span></div>
+      <div class="stat"><strong>Go · Java · TS</strong><span>stack principal</span></div>
+    </div>
+  </div>
+
+  <section id="sobre" class="about-text">
     <div class="container">
-      <h2>Sobre</h2>
-      <p>Construo sistemas de ponta a ponta — do banco ao deploy. Gosto de automação que remove trabalho manual, de simulação determinística e de software que aguenta o turno sem quebrar.</p>
-      <p>Abaixo está o que venho construindo: produtos SaaS, ferramentas de automação e alguns experimentos de engenharia.</p>
+      <div class="section-head">
+        <span class="label">Sobre</span>
+        <h2>Do banco ao deploy</h2>
+      </div>
+      <p>Gosto de automação que remove trabalho manual, de simulação determinística e de software que aguenta o turno sem quebrar.</p>
+      <p>Trabalho principalmente com Go, Java/Spring, TypeScript/React e PostgreSQL, com deploy em Docker e Render.</p>
     </div>
   </section>
 
   <section id="produtos">
     <div class="container">
-      <h2>Produtos</h2>
-      <p class="section-note">Plataformas e SaaS em desenvolvimento.</p>
+      <div class="section-head">
+        <span class="label">Produtos</span>
+        <h2>Plataformas e SaaS</h2>
+        <p>Sistemas em desenvolvimento, com foco em operação real e uso diário.</p>
+      </div>
       <div class="grid">
 
         <article class="card">
           <div class="card-head"><h3>NexMatch</h3><span class="badge priv">privado</span></div>
           <p>Plataforma de recrutamento com motor de match entre candidato e vaga.</p>
-          <div class="stack-list"><span>Go</span><span>Chi</span><span>pgx</span><span>React 18</span><span>PostgreSQL 16</span><span>Docker</span><span>Render</span></div>
+          <div class="tags"><span>Go</span><span>Chi</span><span>pgx</span><span>React 18</span><span>PostgreSQL 16</span><span>Docker</span><span>Render</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>NexStock</h3><span class="badge priv">privado</span></div>
           <p>Conciliação automatizada de estoque: upload de CSV/Excel, relatórios de discrepância e contagem offline.</p>
-          <div class="stack-list"><span>Java 21</span><span>Spring Boot 3</span><span>Spring Security + JWT</span><span>Flyway</span><span>React PWA</span><span>Testcontainers</span></div>
+          <div class="tags"><span>Java 21</span><span>Spring Boot 3</span><span>Spring Security + JWT</span><span>Flyway</span><span>React PWA</span><span>Testcontainers</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>NexInventory</h3><span class="badge priv">privado</span></div>
           <p>Inventário de empresas com leitura de QR/código de barras, motor de tratamento e dashboard do cliente.</p>
-          <div class="stack-list"><span>Go 1.25</span><span>Chi</span><span>pgx</span><span>PostgreSQL 16 (RLS)</span><span>React PWA</span><span>Workbox</span></div>
+          <div class="tags"><span>Go 1.25</span><span>Chi</span><span>pgx</span><span>PostgreSQL 16 (RLS)</span><span>React PWA</span><span>Workbox</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>MeuGiro</h3><span class="badge priv">privado</span></div>
           <p>PWA offline-first para operação em campo, com API própria e leitura de código.</p>
-          <div class="stack-list"><span>Go</span><span>Chi</span><span>React + Vite</span><span>Tailwind</span><span>PostgreSQL 16</span><span>Dexie.js</span></div>
+          <div class="tags"><span>Go</span><span>Chi</span><span>React + Vite</span><span>Tailwind</span><span>PostgreSQL 16</span><span>Dexie.js</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>Vizins</h3><span class="badge priv">privado</span></div>
           <p>Crachá verificável para MEI — um CNPJ, um crachá, verificação por link/QR.</p>
-          <div class="stack-list"><span>Hono</span><span>TypeScript</span><span>PostgreSQL</span><span>React</span></div>
+          <div class="tags"><span>Hono</span><span>TypeScript</span><span>PostgreSQL</span><span>React</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>Help Lines</h3><span class="badge priv">privado</span></div>
           <p>SaaS de chamados técnicos com três perfis: cliente, técnico e administrador.</p>
-          <div class="stack-list"><span>JavaScript</span><span>API</span><span>Banco relacional</span></div>
+          <div class="tags"><span>JavaScript</span><span>API</span><span>Banco relacional</span></div>
         </article>
 
       </div>
@@ -181,32 +292,35 @@
 
   <section id="ferramentas">
     <div class="container">
-      <h2>Ferramentas &amp; Automação</h2>
-      <p class="section-note">Repositórios públicos de infraestrutura e produtividade.</p>
+      <div class="section-head">
+        <span class="label">Ferramentas &amp; Automação</span>
+        <h2>Repositórios públicos</h2>
+        <p>Infraestrutura e produtividade — abertos para consulta e uso.</p>
+      </div>
       <div class="grid">
 
         <article class="card">
           <div class="card-head"><h3><a href="https://github.com/edisrocha/dev-simulator" target="_blank" rel="noopener">SEL-1 / dev-simulator</a></h3><span class="badge pub">público</span></div>
           <p>Jogo de depuração: você conserta o controlador de uma seladora industrial antes que o turno acabe.</p>
-          <div class="stack-list"><span>React 18</span><span>TypeScript</span><span>Vite</span><span>Simulação 50 Hz</span></div>
+          <div class="tags"><span>React 18</span><span>TypeScript</span><span>Vite</span><span>Simulação 50 Hz</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3><a href="https://github.com/edisrocha/arch-netinstall" target="_blank" rel="noopener">arch-netinstall</a></h3><span class="badge pub">público</span></div>
           <p>Instalação one-shot e reprodutível do Arch Linux a partir do ISO oficial: XFCE + i3, dotfiles e timers.</p>
-          <div class="stack-list"><span>Bash</span><span>archiso</span><span>systemd</span></div>
+          <div class="tags"><span>Bash</span><span>archiso</span><span>systemd</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3><a href="https://github.com/edisrocha/devops" target="_blank" rel="noopener">devops</a></h3><span class="badge pub">público</span></div>
           <p>Laboratório DevOps 100% local: IaC, Kubernetes e observabilidade.</p>
-          <div class="stack-list"><span>Terraform</span><span>Podman</span><span>Kind</span><span>Ansible</span><span>Act</span><span>Prometheus + Grafana</span></div>
+          <div class="tags"><span>Terraform</span><span>Podman</span><span>Kind</span><span>Ansible</span><span>Act</span><span>Prometheus + Grafana</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3><a href="https://github.com/edisrocha/linux-scripts" target="_blank" rel="noopener">linux-scripts</a></h3><span class="badge pub">público</span></div>
           <p>Coleção de scripts de instalação, manutenção, monitoramento e backup para Linux.</p>
-          <div class="stack-list"><span>Bash</span><span>systemd</span></div>
+          <div class="tags"><span>Bash</span><span>systemd</span></div>
         </article>
 
       </div>
@@ -215,33 +329,36 @@
 
   <section id="estudos">
     <div class="container">
-      <h2>Estudos &amp; Experimentos</h2>
-      <p class="section-note">Engenharia reversa, escrita técnica e repositórios de aprendizado.</p>
+      <div class="section-head">
+        <span class="label">Estudos &amp; Experimentos</span>
+        <h2>Curiosidade aplicada</h2>
+        <p>Engenharia reversa, escrita técnica e repositórios de aprendizado.</p>
+      </div>
       <div class="grid">
 
         <article class="card">
           <div class="card-head"><h3>aoe2-browser</h3><span class="badge priv">privado</span></div>
           <p>Engenharia reversa do Age of Empires II (engine Genie) para extrair design e arquitetura de um RTS clássico.</p>
-          <div class="stack-list"><span>Engenharia reversa</span><span>Ghidra</span><span>radare2</span><span>Análise binária</span></div>
+          <div class="tags"><span>Engenharia reversa</span><span>Ghidra</span><span>radare2</span><span>Análise binária</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>Dzero-Core</h3><span class="badge priv">privado</span></div>
           <p>Sistema de RPG de mesa sci-fantasy baseado em d10 — 37 capítulos em 6 livros.</p>
-          <div class="stack-list"><span>Escrita técnica</span><span>Design de regras</span></div>
+          <div class="tags"><span>Escrita técnica</span><span>Design de regras</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>biblioteca</h3><span class="badge priv">privado</span></div>
           <p>Base de conhecimento técnico reutilizável para projetos com agentes de IA.</p>
-          <div class="stack-list"><span>Markdown</span><span>Curadoria de fontes</span></div>
+          <div class="tags"><span>Markdown</span><span>Curadoria de fontes</span></div>
         </article>
 
         <article class="card">
           <div class="card-head"><h3>Repositórios de estudo</h3><span class="badge pub">público</span></div>
           <p>Exercícios e passatempos em pentest, Python, PHP e HTML/JS.</p>
-          <div class="stack-list"><span>Pentest</span><span>Python</span><span>PHP</span><span>HTML/JS</span></div>
-          <div class="mini-grid">
+          <div class="tags"><span>Pentest</span><span>Python</span><span>PHP</span><span>HTML/JS</span></div>
+          <div class="mini-links">
             <a href="https://github.com/edisrocha/pentest" target="_blank" rel="noopener">pentest</a>
             <a href="https://github.com/edisrocha/python" target="_blank" rel="noopener">python</a>
             <a href="https://github.com/edisrocha/php" target="_blank" rel="noopener">php</a>
@@ -255,7 +372,10 @@
 
   <section id="stack">
     <div class="container">
-      <h2>Stack</h2>
+      <div class="section-head">
+        <span class="label">Stack</span>
+        <h2>Tecnologias do dia a dia</h2>
+      </div>
       <div class="stack-cloud">
         <span>Go</span><span>Java</span><span>Spring Boot</span><span>TypeScript</span>
         <span>React</span><span>Vite</span><span>Tailwind</span><span>PostgreSQL</span>
@@ -267,8 +387,12 @@
 
   <footer id="contato">
     <div class="container">
-      <p><a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a></p>
-      <p>© 2026 Edi Rocha</p>
+      <div class="foot-links">
+        <a href="mailto:esrocha85@gmail.com">esrocha85@gmail.com</a>
+        <a href="https://www.linkedin.com/in/edi-rocha/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/edisrocha" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <small>© 2026 Edi Rocha</small>
     </div>
   </footer>
 
@@ -278,7 +402,7 @@
     window.addEventListener('scroll', () => {
       let current = '';
       sections.forEach((section) => {
-        if (window.scrollY >= section.offsetTop - 120) current = section.id;
+        if (window.scrollY >= section.offsetTop - 130) current = section.id;
       });
       links.forEach((link) => {
         link.classList.toggle('active', link.getAttribute('href') === '#' + current);
