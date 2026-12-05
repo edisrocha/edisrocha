@@ -24,7 +24,7 @@ software que aguenta o turno sem quebrar. Trabalho principalmente com **Go**,
 
 ## Destaques
 
-- **NexMatch** — motor de match entre candidato e vaga, do banco ao deploy.
+- **NexMatch** — motor de match entre candidato e vaga, do banco ao deploy. [Ver online](https://www.nexmatch.com.br).
 - **NexStock** — conciliação de estoque com relatórios de discrepância e contagem offline.
 - **SEL-1** — jogo de depuração com simulação determinística, aberto no GitHub.
 
@@ -32,7 +32,7 @@ software que aguenta o turno sem quebrar. Trabalho principalmente com **Go**,
 
 | Projeto | O que é | Stack | Acesso |
 |---------|---------|-------|--------|
-| **NexMatch** | Plataforma de recrutamento com motor de match entre candidato e vaga | Go · Chi · pgx · React 18 · PostgreSQL 16 · Docker · Render | 🔒 privado |
+| [**NexMatch**](https://www.nexmatch.com.br) | Plataforma de recrutamento com motor de match entre candidato e vaga · [site online](https://www.nexmatch.com.br) | Go · Chi · pgx · React 18 · PostgreSQL 16 · Docker · Render | 🔒 privado · 🌐 online |
 | **NexStock** | Conciliação automatizada de estoque: upload de CSV/Excel, relatórios de discrepância e contagem offline | Java 21 · Spring Boot 3 · Flyway · React PWA · Testcontainers | 🔒 privado |
 | **NexInventory** | Inventário de empresas com leitura de QR/código de barras, motor de tratamento e dashboard do cliente | Go 1.25 · PostgreSQL 16 (RLS) · React PWA · Workbox | 🔒 privado |
 | **MeuGiro** | PWA offline-first para operação em campo, com API própria e leitura de código | Go · Chi · React · Tailwind · PostgreSQL 16 · Dexie.js | 🔒 privado |

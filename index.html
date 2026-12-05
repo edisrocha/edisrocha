@@ -177,6 +177,17 @@
     }
     .mini-links a:hover { border-color: var(--accent); background: var(--accent-soft); }
 
+    .site-link {
+      align-self: flex-start;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: .9rem;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    .site-link:hover { border-bottom-color: var(--accent); }
+
     footer {
       padding: 56px 0;
       text-align: center;
@@ -255,6 +266,7 @@
           <div class="card-head"><h3>NexMatch</h3><span class="badge priv">privado</span></div>
           <p>Plataforma de recrutamento com motor de match entre candidato e vaga.</p>
           <div class="tags"><span>Go</span><span>Chi</span><span>pgx</span><span>React 18</span><span>PostgreSQL 16</span><span>Docker</span><span>Render</span></div>
+          <a class="site-link" href="https://www.nexmatch.com.br" target="_blank" rel="noopener">Ver site ↗</a>
         </article>
 
         <article class="card">
