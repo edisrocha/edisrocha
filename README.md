@@ -11,6 +11,12 @@
 </p>
 
 <p align="center">
+  <a href="https://edisrocha.github.io/demos/">
+    <img src="https://img.shields.io/badge/Demos_e_cases-3fb950?style=for-the-badge&logoColor=white" alt="Demos e cases">
+  </a>
+</p>
+
+<p align="center">
   <a href="mailto:esrocha85@gmail.com"><img src="https://img.shields.io/badge/esrocha85%40gmail.com-red?style=flat-square&logo=gmail&logoColor=white" alt="E-mail"></a>
   <a href="https://www.linkedin.com/in/edi-rocha/"><img src="https://img.shields.io/badge/Edi_Rocha-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
   <a href="https://github.com/edisrocha"><img src="https://img.shields.io/github/followers/edisrocha?label=seguir&style=flat-square&logo=github" alt="GitHub"></a>
@@ -26,24 +32,24 @@ software que aguenta o turno sem quebrar. Trabalho principalmente com **Go**,
 
 - **NexMatch** — motor de match entre candidato e vaga, do banco ao deploy. [Ver online](https://www.nexmatch.com.br).
 - **NexStock** — conciliação de estoque com relatórios de discrepância e contagem offline.
-- **SEL-1** — jogo de depuração com simulação determinística, aberto no GitHub.
+- **SEL-1** — jogo de depuração com simulação determinística, aberto no GitHub. [Jogar a demo](https://edisrocha.github.io/demos/sel1/).
 
 ## Produtos
 
 | Projeto | O que é | Stack | Acesso |
 |---------|---------|-------|--------|
-| [**NexMatch**](https://www.nexmatch.com.br) | Plataforma de recrutamento com motor de match entre candidato e vaga · [site online](https://www.nexmatch.com.br) | Go · Chi · pgx · React 18 · PostgreSQL 16 · Docker · Render | 🔒 privado · 🌐 online |
-| **NexStock** | Conciliação automatizada de estoque: upload de CSV/Excel, relatórios de discrepância e contagem offline | Java 21 · Spring Boot 3 · Flyway · React PWA · Testcontainers | 🔒 privado |
+| [**NexMatch**](https://www.nexmatch.com.br) | Plataforma de recrutamento com motor de match entre candidato e vaga · [site online](https://www.nexmatch.com.br) | Go · Chi · pgx · React 18 · PostgreSQL 16 · Docker · Render | 🔒 privado · 🌐 online · [case](https://edisrocha.github.io/demos/cases/nexmatch.html) |
+| **NexStock** | Conciliação automatizada de estoque: upload de CSV/Excel, relatórios de discrepância e contagem offline | Java 21 · Spring Boot 3 · Flyway · React PWA · Testcontainers | 🔒 privado · [case](https://edisrocha.github.io/demos/cases/nexstock.html) |
 | **NexInventory** | Inventário de empresas com leitura de QR/código de barras, motor de tratamento e dashboard do cliente | Go 1.25 · PostgreSQL 16 (RLS) · React PWA · Workbox | 🔒 privado |
 | **MeuGiro** | PWA offline-first para operação em campo, com API própria e leitura de código | Go · Chi · React · Tailwind · PostgreSQL 16 · Dexie.js | 🔒 privado |
-| **Vizins** | Crachá verificável para MEI — um CNPJ, um crachá, verificação por link/QR | Hono · TypeScript · PostgreSQL · React | 🔒 privado |
+| **Vizins** | Crachá verificável para MEI — um CNPJ, um crachá, verificação por link/QR | Hono · TypeScript · PostgreSQL · React | 🔒 privado · [case](https://edisrocha.github.io/demos/cases/vizin.html) |
 | **Help Lines** | SaaS de chamados técnicos com três perfis: cliente, técnico e administrador | JavaScript · API · banco relacional | 🔒 privado |
 
 ## Ferramentas & Automação
 
 | Projeto | O que é | Stack | Acesso |
 |---------|---------|-------|--------|
-| [**SEL-1 / dev-simulator**](https://github.com/edisrocha/dev-simulator) | Jogo de depuração: você conserta o controlador de uma seladora industrial antes que o turno acabe | React 18 · TypeScript · Vite · simulação 50 Hz | 🌐 público |
+| [**SEL-1 / dev-simulator**](https://github.com/edisrocha/dev-simulator) | Jogo de depuração: você conserta o controlador de uma seladora industrial antes que o turno acabe | React 18 · TypeScript · Vite · simulação 50 Hz | 🌐 público · [demo](https://edisrocha.github.io/demos/sel1/) |
 | [**arch-netinstall**](https://github.com/edisrocha/arch-netinstall) | Instalação one-shot e reprodutível do Arch Linux a partir do ISO oficial (XFCE + i3, dotfiles, timers) | Bash · archiso · systemd | 🌐 público |
 | [**devops**](https://github.com/edisrocha/devops) | Laboratório DevOps 100% local: IaC, Kubernetes e observabilidade | Terraform · Podman · Kind · Ansible · Prometheus + Grafana | 🌐 público |
 | [**linux-scripts**](https://github.com/edisrocha/linux-scripts) | Scripts de instalação, manutenção, monitoramento e backup para Linux | Bash · systemd | 🌐 público |
